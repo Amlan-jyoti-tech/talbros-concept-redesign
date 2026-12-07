@@ -54,11 +54,11 @@ export default function Navbar() {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="bg-[#0F1115]/95 backdrop-blur-md border-b border-white/10">
+      <div className="bg-[#1c1f23]/95 backdrop-blur-md border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
             <span className="rounded-full border-2 border-[#F26522] p-1">
-              <Image src="/logo.png" width={144} height={50} alt="Talbros" priority />
+              <Image src="/logo.png" width={144} height={50} alt="Talbros" />
             </span>
           </Link>
 
@@ -82,7 +82,7 @@ export default function Navbar() {
             })}
             <Link
               href="/contact"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded bg-[#F26522] px-4 py-2 text-sm font-semibold text-[#0F1115] hover:bg-[#ff7331] shadow-[0_0_20px_rgba(242,101,34,0.3)] transition-all"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded bg-[#F26522] px-4 py-2 text-sm font-semibold text-[#1c1f23] hover:bg-[#ff7331] shadow-[0_0_20px_rgba(242,101,34,0.3)] transition-all"
             >
               Submit OEM RFQ
               <ArrowUpRight className="w-4 h-4" />
@@ -107,7 +107,7 @@ export default function Navbar() {
             id="mobile-navigation"
             aria-label="Mobile navigation"
             hidden={!open}
-            className="lg:hidden border-t border-white/10 bg-[#161920] px-4 py-4 space-y-2"
+            className="lg:hidden border-t border-white/10 bg-[#25292e] px-4 py-4 space-y-2"
           >
             {NAV_LINKS.map((link) => (
               <Link
@@ -122,7 +122,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-2 flex min-h-11 items-center justify-center gap-1.5 rounded bg-[#F26522] px-4 py-2.5 text-sm font-semibold text-[#0F1115]"
+              className="mt-2 flex min-h-11 items-center justify-center gap-1.5 rounded bg-[#F26522] px-4 py-2.5 text-sm font-semibold text-[#1c1f23]"
             >
               Submit OEM RFQ
               <ArrowUpRight className="w-4 h-4" />

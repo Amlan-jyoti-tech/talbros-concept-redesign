@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,6 +20,15 @@ import {
 } from "lucide-react";
 import { DIVISIONS, SEGMENTS, STATS } from "@/data/talbrosData";
 import { DivisionSchematic } from "@/components/EngineeringVisuals";
+import GasketExperience from "@/components/GasketExperience";
+import HomeScrollReveals from "@/components/HomeScrollReveals";
+
+const DIVISION_ICONS: Record<string, typeof Layers> = {
+  sealing: Layers,
+  forging: Cog,
+  "marelli-jv": Cpu,
+  "marugo-jv": Activity,
+};
 
 const SEGMENT_ICONS: Record<string, React.ReactNode> = {
   passenger: <Car className="w-5 h-5 text-[#F26522]" />,
@@ -32,48 +41,53 @@ const SEGMENT_ICONS: Record<string, React.ReactNode> = {
 
 export default function HomePage() {
   const [activeDivId, setActiveDivId] = useState(DIVISIONS[0].id);
+  const homeRef = useRef<HTMLDivElement>(null);
   const activeDivision = DIVISIONS.find((d) => d.id === activeDivId) || DIVISIONS[0];
 
   return (
-    <div>
-      {/* 1. HERO: Precision CAD Grid + Interactive Division Blueprint Inspector */}
-      <section className="bg-cad-grid text-white border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded bg-[#F26522]/15 border border-[#F26522]/40 px-3.5 py-1.5 text-xs font-mono text-[#ff8547]">
+    <div ref={homeRef}>
+      <HomeScrollReveals rootRef={homeRef} />
+      <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#1c1f23] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-36 -top-40 h-[34rem] w-[34rem] rounded-full border border-[#F26522]/30"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-28 h-[30rem] w-[30rem] rounded-full border border-[#F26522]/15"
+        />
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-16">
+          <div className="space-y-6 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded border border-[#F26522]/40 bg-[#F26522]/10 px-3.5 py-1.5 text-xs font-mono text-[#ff8547]">
               <ShieldCheck className="w-4 h-4 text-[#F26522]" />
               Since 1956
             </div>
 
-            <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight leading-[1.06]">
-              Move the Auto World.{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F26522] to-[#ff9763]">
-                Automotive components and solutions.
-              </span>
+            <h1 className="max-w-xl font-[family-name:var(--font-space-grotesk)] text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-[4.25rem]">
+              Move the Auto World
             </h1>
 
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
-              Explore Talbros sealing, forging, chassis, anti-vibration products, and hoses.
+            <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              With over six decades of experience, Talbros Group has established a strong global presence.
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-2">
+            <div className="flex flex-wrap gap-3 pt-1">
               <Link
-                href="/products"
-                className="inline-flex items-center gap-2 rounded bg-[#F26522] px-6 py-3.5 text-sm font-semibold text-[#0F1115] hover:bg-[#ff7331] shadow-[0_0_25px_rgba(242,101,34,0.35)] transition-all"
+                href="/contact"
+                className="inline-flex min-h-11 items-center gap-2 rounded bg-[#F26522] px-5 py-3 text-sm font-semibold text-[#1c1f23] shadow-[0_0_25px_rgba(242,101,34,0.2)] transition-colors hover:bg-[#ff7331]"
               >
-                Explore Product Matrix
+                Request a Quote
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+                href="/products"
+                className="inline-flex min-h-11 items-center gap-2 rounded border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               >
-                Request OEM Quote (RFQ)
+                Explore Products
               </Link>
             </div>
 
-            {/* Verified Metrics Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/10">
+            <div className="grid grid-cols-2 gap-3 border-t border-white/10 pt-5 sm:grid-cols-4">
               {STATS.map((stat) => (
                 <div key={stat.id}>
                   <div className={`font-[family-name:var(--font-space-grotesk)] font-bold text-white ${stat.verified ? "text-2xl" : "text-sm break-words"}`}>
@@ -81,7 +95,7 @@ export default function HomePage() {
                   </div>
                   <div className="text-xs font-medium text-slate-300">{stat.label}</div>
                   {stat.subtext && (
-                    <div className="text-[10px] font-mono text-amber-300 mt-0.5">
+                    <div className="mt-0.5 text-[10px] font-mono leading-snug text-amber-300">
                       {stat.subtext}
                     </div>
                   )}
@@ -90,8 +104,24 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Interactive CAD Hardware Console */}
-          <div className="lg:col-span-6 bg-[#161920]/90 border border-white/15 rounded-xl p-5 sm:p-6 shadow-2xl space-y-5">
+          <div className="relative z-10 flex min-h-[19rem] items-center justify-center lg:col-span-6 lg:min-h-[30rem]">
+            <GasketExperience />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-[#f7f8f9] py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2
+            data-reveal="heading"
+            className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight text-[#1c1f23] sm:text-3xl"
+          >
+            Interactive Division Blueprint
+          </h2>
+          <div
+            data-reveal="card"
+            className="mt-7 space-y-5 rounded-2xl border border-[#343a40] bg-[#1c1f23] p-4 text-white shadow-xl sm:p-6"
+          >
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#F26522] animate-pulse" />
@@ -113,14 +143,14 @@ export default function HomePage() {
                     key={div.id}
                     type="button"
                     onClick={() => setActiveDivId(div.id)}
-                    className={`min-h-11 px-3 py-2 rounded text-left transition-all border focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2 ${
+                    className={`min-h-11 rounded border px-3 py-2 text-left transition-all focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2 ${
                       isSelected
-                        ? "bg-[#F26522] border-[#F26522] text-[#0F1115] shadow-md"
-                        : "bg-[#0F1115] border-white/10 text-slate-300 hover:border-white/30"
+                        ? "border-[#F26522] bg-[#F26522] text-[#1c1f23] shadow-md"
+                        : "border-white/10 bg-[#121519] text-slate-300 hover:border-white/30"
                     }`}
                   >
                     <div className="text-xs font-bold truncate">{div.shortName}</div>
-                    <div className={`text-[10px] font-mono mt-0.5 ${isSelected ? "text-white/90" : "text-slate-300"}`}>
+                    <div className={`text-[10px] font-mono mt-0.5 ${isSelected ? "text-[#1c1f23]" : "text-slate-300"}`}>
                       {div.established}
                     </div>
                   </button>
@@ -129,12 +159,12 @@ export default function HomePage() {
             </div>
 
             {/* Dynamic CAD Schematic Display */}
-            <div className="bg-[#0B0D10] rounded-lg border border-white/10 p-2 h-56 flex items-center justify-center">
+            <div className="flex h-56 items-center justify-center rounded-lg border border-white/10 bg-[#121519] p-2">
               <DivisionSchematic divisionId={activeDivision.id} />
             </div>
 
             {/* Live Spec Readout */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#0F1115] p-4 rounded-lg border border-white/10">
+            <div className="flex flex-col justify-between gap-4 rounded-lg border border-white/10 bg-[#121519] p-4 sm:flex-row sm:items-center">
               <div>
                 <div className="text-sm font-bold text-white">{activeDivision.name}</div>
                 <div className="text-xs text-slate-400 mt-0.5">
@@ -152,21 +182,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. MOBILITY SEGMENTS: Clean Light CAD Grid Section */}
-      <section className="bg-cad-light border-b border-slate-200 py-16">
+      <section className="border-b border-slate-200 bg-[#f7f8f9] py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-[#9A3412] font-bold">
                 Application Coverage
               </span>
-              <h2 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-bold text-[#0F1115] mt-1">
+              <h2
+                data-reveal="heading"
+                className="mt-1 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight text-[#1c1f23] sm:text-3xl"
+              >
                 Engineered for 6 Mobility Sectors
               </h2>
             </div>
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F1115] hover:text-[#9A3412] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1c1f23] hover:text-[#9A3412] transition-colors"
             >
               Open Interactive Product Filter
               <ArrowRight className="w-4 h-4 text-[#F26522]" />
@@ -178,14 +210,15 @@ export default function HomePage() {
               <Link
                 key={seg.id}
                 href={`/products?segment=${seg.id}`}
-                className="group bg-white border border-slate-200/90 hover:border-[#F26522] rounded-lg p-5 shadow-xs hover:shadow-md transition-all flex items-center justify-between"
+                data-reveal="card"
+                className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-[#F26522] hover:shadow-md"
               >
                 <div className="flex items-center gap-4">
-                  <div className="h-11 w-11 rounded-lg bg-[#0F1115] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="h-11 w-11 rounded-lg bg-[#1c1f23] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     {SEGMENT_ICONS[seg.id]}
                   </div>
                   <div>
-                    <div className="font-[family-name:var(--font-space-grotesk)] text-base font-bold text-[#0F1115] group-hover:text-[#9A3412] transition-colors">
+                    <div className="font-[family-name:var(--font-space-grotesk)] text-base font-bold text-[#1c1f23] group-hover:text-[#9A3412] transition-colors">
                       {seg.label}
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">
@@ -200,14 +233,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. FOUR ENGINEERING PILLARS */}
-      <section className="py-20 bg-white">
+      <section className="bg-white py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
+          <div className="mb-9 max-w-2xl sm:mb-10">
             <span className="text-xs font-mono uppercase tracking-widest text-[#9A3412] font-bold">
               Manufacturing & Joint Ventures
             </span>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl font-bold text-[#0F1115] mt-1">
+            <h2
+              data-reveal="heading"
+              className="mt-1 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight text-[#1c1f23] sm:text-3xl"
+            >
               Four Specialized Engineering Divisions
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-2">
@@ -216,17 +251,17 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {DIVISIONS.map((div, index) => {
-              const icons = [Layers, Cog, Cpu, Activity];
-              const Icon = icons[index % icons.length];
+            {DIVISIONS.map((div) => {
+              const Icon = DIVISION_ICONS[div.id] ?? Layers;
               return (
                 <div
                   key={div.id}
-                  className="group border border-slate-200 rounded-xl p-7 bg-white hover:border-[#0F1115] hover:shadow-xl transition-all flex flex-col justify-between"
+                  data-reveal="card"
+                  className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-[#1c1f23] hover:shadow-lg sm:p-7"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="text-xs font-mono font-semibold px-3 py-1 rounded bg-[#0F1115] text-white">
+                      <span className="text-xs font-mono font-semibold px-3 py-1 rounded bg-[#1c1f23] text-white">
                         {div.type}
                       </span>
                       <div className="h-9 w-9 rounded-lg bg-orange-50 flex items-center justify-center text-[#F26522]">
@@ -234,7 +269,7 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <h3 className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold text-[#0F1115]">
+                    <h3 className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold text-[#1c1f23]">
                       {div.name}
                     </h3>
                     <p className="text-sm text-slate-600 mt-2.5 leading-relaxed">
@@ -281,8 +316,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. INTERNATIONAL ALLIANCES */}
-      <section className="bg-[#0F1115] text-white py-16 border-t border-white/10">
+      <section className="border-t border-white/10 bg-[#1c1f23] py-14 text-white sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
@@ -290,21 +324,24 @@ export default function HomePage() {
                 <Globe2 className="w-4 h-4" />
                 Global Technology Alliances
               </div>
-              <h2 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-bold">
+              <h2
+                data-reveal="heading"
+                className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight sm:text-3xl"
+              >
                 Italian & Japanese Engineering Partnerships
               </h2>
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded bg-[#F26522] px-5 py-2.5 text-xs font-semibold text-[#0F1115] hover:bg-[#ff7331] self-start md:self-auto"
+              className="inline-flex items-center gap-2 rounded bg-[#F26522] px-5 py-2.5 text-xs font-semibold text-[#1c1f23] hover:bg-[#ff7331] self-start md:self-auto"
             >
               Start OEM Technical Discussion
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="border border-white/10 rounded-xl p-6 bg-[#161920] hover:border-[#F26522]/50 transition-colors">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div data-reveal="card" className="rounded-xl border border-white/10 bg-[#25292e] p-6 transition-colors hover:border-[#F26522]/50">
               <div className="text-xs font-mono text-[#F26522]">ITALY · 50:50 JOINT VENTURE</div>
               <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold text-lg mt-1.5">
                 Marelli Suspension Systems Italy SpA
@@ -314,7 +351,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="border border-white/10 rounded-xl p-6 bg-[#161920] hover:border-[#F26522]/50 transition-colors">
+            <div data-reveal="card" className="rounded-xl border border-white/10 bg-[#25292e] p-6 transition-colors hover:border-[#F26522]/50">
               <div className="text-xs font-mono text-[#F26522]">JAPAN · TECHNICAL AGREEMENT (2008)</div>
               <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold text-lg mt-1.5">
                 Sanwa Packing Industry Co. Ltd.
@@ -324,7 +361,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="border border-white/10 rounded-xl p-6 bg-[#161920] hover:border-[#F26522]/50 transition-colors">
+            <div data-reveal="card" className="rounded-xl border border-white/10 bg-[#25292e] p-6 transition-colors hover:border-[#F26522]/50">
               <div className="text-xs font-mono text-[#F26522]">JAPAN · JOINT VENTURE (2012)</div>
               <h3 className="font-[family-name:var(--font-space-grotesk)] font-bold text-lg mt-1.5">
                 Marugo Rubber Industries Ltd.
@@ -332,6 +369,40 @@ export default function HomePage() {
               <p className="text-xs text-slate-300 mt-2.5 leading-relaxed">
                 Anti-vibration rubber-to-metal bonded components and low-pressure moulded hoses backed by centralised R&D in Japan.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-14 sm:py-16">
+        <div
+          data-reveal="card"
+          className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#1c1f23] px-6 py-10 text-white sm:px-10 sm:py-12 lg:px-14"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-32 h-72 w-72 rounded-full border border-[#F26522]/40"
+          />
+          <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+            <div className="max-w-2xl">
+              <h2 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold tracking-tight sm:text-3xl">
+                Move the Auto World
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex min-h-11 items-center gap-2 rounded bg-[#F26522] px-5 py-3 text-sm font-semibold text-[#1c1f23] transition-colors hover:bg-[#ff7331]"
+              >
+                Request a Quote
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/products"
+                className="inline-flex min-h-11 items-center rounded border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                Explore Products
+              </Link>
             </div>
           </div>
         </div>
