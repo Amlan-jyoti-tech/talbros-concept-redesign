@@ -7,12 +7,12 @@ import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight, ShieldCheck, Phone } from "lucide-react";
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/company", label: "Company & Legacy" },
-  { href: "/products", label: "Products" },
-  { href: "/divisions", label: "Divisions & JVs" },
-  { href: "/investors", label: "Investors" },
-  { href: "/careers", label: "Careers" },
+  { id: "home", href: "/", label: "Home" },
+  { id: "company", href: "/company", label: "Company & Legacy" },
+  { id: "products", href: "/products", label: "Products" },
+  { id: "divisions", href: "/divisions", label: "Divisions & JVs" },
+  { id: "investors", href: "/investors", label: "Investors" },
+  { id: "careers", href: "/careers", label: "Careers" },
 ];
 
 export default function Navbar() {
@@ -68,7 +68,7 @@ export default function Navbar() {
               const active = pathname === link.href;
               return (
                 <Link
-                  key={link.href}
+                  key={link.id}
                   href={link.href}
                   className={`min-h-11 text-sm font-medium transition-colors relative py-1 ${
                     active
@@ -111,7 +111,7 @@ export default function Navbar() {
           >
             {NAV_LINKS.map((link) => (
               <Link
-                key={link.href}
+                key={link.id}
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className="block min-h-11 py-3 text-sm font-medium text-slate-200 hover:text-[#F26522]"

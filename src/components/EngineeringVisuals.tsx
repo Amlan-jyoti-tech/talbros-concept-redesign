@@ -17,7 +17,7 @@ export function DivisionSchematic({ divisionId }: { divisionId: string }) {
 
         {/* 4 Cylinder Bores with Combustion Fire Rings */}
         {[98, 172, 246, 320].map((cx, idx) => (
-          <g key={idx}>
+          <g key={cx}>
             <circle cx={cx} cy="120" r="30" fill="#0F1115" stroke="#F26522" strokeWidth="3" />
             <circle cx={cx} cy="120" r="24" stroke="#E2E8F0" strokeWidth="1" strokeDasharray="3 2" />
             <text x={cx - 8} y="123" fill="#64748B" fontSize="8" fontFamily="monospace">Ø{idx + 1}</text>
@@ -25,8 +25,8 @@ export function DivisionSchematic({ divisionId }: { divisionId: string }) {
         ))}
 
         {/* Bolt Holes */}
-        {[65, 135, 210, 285, 355].map((bx, i) => (
-          <g key={i}>
+        {[65, 135, 210, 285, 355].map((bx) => (
+          <g key={bx}>
             <circle cx={bx} cy="80" r="4" fill="#0F1115" stroke="#94A3B8" strokeWidth="1.5" />
             <circle cx={bx} cy="160" r="4" fill="#0F1115" stroke="#94A3B8" strokeWidth="1.5" />
           </g>
@@ -61,8 +61,8 @@ export function DivisionSchematic({ divisionId }: { divisionId: string }) {
         {/* Robotic MIG Weld Nodes */}
         {[
           [80, 75], [340, 75], [340, 165], [80, 165], [55, 120], [365, 120]
-        ].map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r="6" fill="#F26522" fillOpacity="0.25" stroke="#F26522" strokeWidth="2" />
+        ].map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="6" fill="#F26522" fillOpacity="0.25" stroke="#F26522" strokeWidth="2" />
         ))}
 
         <text x="135" y="123" fill="#E2E8F0" fontSize="9" fontFamily="monospace">EV BATTERY CRADLE & BIW</text>

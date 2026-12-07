@@ -29,24 +29,28 @@ export const SEGMENTS: { id: SegmentId; label: string; note?: string }[] = [
 
 export const STATS = [
   {
+    id: "gasket-established",
     value: "1956",
     label: "Gasket Manufacturing Established",
     subtext: "",
     verified: true,
   },
   {
+    id: "employee-count",
     value: "[Figure under verification]",
     label: "Employees",
     subtext: "Current site states 2,000 Employees.",
     verified: false,
   },
   {
+    id: "manufacturing-plants",
     value: "[Figure under verification]",
     label: "Manufacturing Plants",
     subtext: "Current site states 9 Manufacturing Plants.",
     verified: false,
   },
   {
+    id: "partners-worldwide",
     value: "[Figure under verification]",
     label: "Partners Worldwide",
     subtext: "Current site states 120 Partners Worldwide.",
@@ -235,30 +239,35 @@ export const PRODUCTS: ProductItem[] = [
 
 export const TIMELINE = [
   {
+    id: "gasket-1956",
     year: "1956",
     title: "Gasket Manufacturing Established",
     detail: "First manufacturing plant commissioned in India, laying the foundation for Talbros Group.",
     conflictNote: null,
   },
   {
+    id: "forging",
     year: "[Figure under verification]",
     title: "Talbros Forging Operations Commenced",
     detail: "The company timeline and Forging Division page list different commencement years.",
     conflictNote: "Current site states 2005; Forging Division states 2006.",
   },
   {
+    id: "sanwa-2008",
     year: "2008",
     title: "Technical Agreement with Sanwa Packing (Japan)",
     detail: "Collaboration for NVH heat shields and post-coating technology for multi-layer steel gaskets.",
     conflictNote: null,
   },
   {
+    id: "marelli",
     year: "[Figure under verification]",
     title: "Marelli Talbros Chassis Systems JV (Italy)",
     detail: "50:50 Joint Venture with Marelli Suspension Systems Italy SpA for chassis, suspension, and BIW components.",
     conflictNote: "Current site states 2011; MTCS JV page states 2012.",
   },
   {
+    id: "marugo-2012",
     year: "2012",
     title: "Talbros Marugo Rubber JV (Japan)",
     detail: "Joint Venture with Marugo Rubber Industries, Japan for anti-vibration parts and engineered hoses.",
@@ -267,18 +276,18 @@ export const TIMELINE = [
 ];
 
 export const LEADERSHIP = [
-  { name: "Naresh Talwar", role: "Director; Chairman 2000 to March 2026 [role transition: verify]", tenure: "55+ years in industry" },
-  { name: "Umesh Talwar", role: "Chairman effective 1 April 2026; earlier VC & MD [role transition: verify]", tenure: "48+ years" },
-  { name: "Varun Talwar", role: "Vice-Chairman and MD [role transition: verify]", tenure: "Joined 2006" },
-  { name: "Anuj Talwar", role: "Managing Director [role transition: verify]", tenure: "Joined 2008" },
-  { name: "Vidur Talwar", role: "Director", tenure: "With Talbros since 2015" },
-  { name: "Navin Juneja", role: "Director & Group CFO", tenure: "36+ years experience" },
-  { name: "Ashish Gupta", role: "CEO, Talbros Automotive Components Ltd.", tenure: "Executive Leadership" },
-  { name: "Suresh Sharma", role: "President, Gasket Division", tenure: "Business Head" },
-  { name: "Vivek Singh", role: "President, Forging Division", tenure: "Business Head" },
-  { name: "Masaru Morisaki", role: "Director, Talbros Marugo Rubber Pvt. Ltd.", tenure: "JV Board" },
-  { name: "Manish Khanna", role: "Chief Financial Officer (CFO)", tenure: "Management Team" },
-  { name: "Seema Narang", role: "Company Secretary (FCS)", tenure: "Since Feb 2010" },
+  { id: "naresh-talwar", name: "Naresh Talwar", role: "Director; Chairman 2000 to March 2026 [role transition: verify]", tenure: "55+ years in industry" },
+  { id: "umesh-talwar", name: "Umesh Talwar", role: "Chairman effective 1 April 2026; earlier VC & MD [role transition: verify]", tenure: "48+ years" },
+  { id: "varun-talwar", name: "Varun Talwar", role: "Vice-Chairman and MD [role transition: verify]", tenure: "Joined 2006" },
+  { id: "anuj-talwar", name: "Anuj Talwar", role: "Managing Director [role transition: verify]", tenure: "Joined 2008" },
+  { id: "vidur-talwar", name: "Vidur Talwar", role: "Director", tenure: "With Talbros since 2015" },
+  { id: "navin-juneja", name: "Navin Juneja", role: "Director & Group CFO", tenure: "36+ years experience" },
+  { id: "ashish-gupta", name: "Ashish Gupta", role: "CEO, Talbros Automotive Components Ltd.", tenure: "Executive Leadership" },
+  { id: "suresh-sharma", name: "Suresh Sharma", role: "President, Gasket Division", tenure: "Business Head" },
+  { id: "vivek-singh", name: "Vivek Singh", role: "President, Forging Division", tenure: "Business Head" },
+  { id: "masaru-morisaki", name: "Masaru Morisaki", role: "Director, Talbros Marugo Rubber Pvt. Ltd.", tenure: "JV Board" },
+  { id: "manish-khanna", name: "Manish Khanna", role: "Chief Financial Officer (CFO)", tenure: "Management Team" },
+  { id: "seema-narang", name: "Seema Narang", role: "Company Secretary (FCS)", tenure: "Since Feb 2010" },
 ];
 
 export const SEBI_CATEGORIES = [
@@ -319,29 +328,34 @@ export const SEBI_CATEGORIES = [
 
 export const MEDIA_INTERVIEWS = [
   {
+    id: "media-2026-02-12",
     date: "12 Feb 2026",
     title:
       "Talbros Automotive Components Reported A Steady Quarter With Strong Domestic Demand | Navin Juneja",
   },
   {
+    id: "media-2025-11-17",
     date: "17 Nov 2025",
     title:
       "Talbros Automotive Q2: Decline In Revenue, GST Boost, Export Recovery & EV Gameplan!",
   },
   {
+    id: "media-2025-06-11",
     date: "11 Jun 2025",
     title:
       "Talbros Automotive Stock Analysis: Is the Margin Uptick Sustainable? | Know Your Company",
   },
   {
+    id: "media-2024-05-23",
     date: "23 May 2024",
     title: "Q4 Results Interview — Navin Juneja",
   },
   {
+    id: "media-2024-04-18",
     date: "18 Apr 2024",
     title: "Eye On Debt Reduction Targets, Talbros Expecting Big Growth Globally",
   },
-  { date: "7 Jul 2023", title: "Robust Order Pipeline" },
-  { date: "8 Dec 2022", title: "Anuj Talwar with Zee Business" },
-  { date: "20 Feb 2015", title: "Midcap Radar CFO interview" },
+  { id: "media-2023-07-07", date: "7 Jul 2023", title: "Robust Order Pipeline" },
+  { id: "media-2022-12-08", date: "8 Dec 2022", title: "Anuj Talwar with Zee Business" },
+  { id: "media-2015-02-20", date: "20 Feb 2015", title: "Midcap Radar CFO interview" },
 ];

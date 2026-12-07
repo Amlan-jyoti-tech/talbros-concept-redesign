@@ -75,7 +75,7 @@ export default function HomePage() {
             {/* Verified Metrics Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/10">
               {STATS.map((stat) => (
-                <div key={stat.label}>
+                <div key={stat.id}>
                   <div className={`font-[family-name:var(--font-space-grotesk)] font-bold text-white ${stat.verified ? "text-2xl" : "text-sm break-words"}`}>
                     {stat.value}
                   </div>

@@ -61,7 +61,7 @@ export default function CompanyPage() {
         <div className="space-y-4">
           {TIMELINE.map((item) => (
             <div
-              key={item.year}
+              key={item.id}
               className="border border-slate-200 rounded-lg p-5 bg-white flex flex-col sm:flex-row sm:items-start gap-4"
             >
               <div className="sm:w-36 shrink-0 font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-[#9A3412]">
@@ -99,7 +99,7 @@ export default function CompanyPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {LEADERSHIP.map((person) => (
             <div
-              key={person.name}
+              key={person.id}
               className="border border-slate-200 rounded-lg p-5 bg-white hover:border-slate-300 transition-colors"
             >
               <div className="font-bold text-[#1A1D20] text-base">{person.name}</div>
@@ -121,11 +121,11 @@ export default function CompanyPage() {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
           {[
-            { title: "Clean Energy Adoption", desc: "Deployment of solar energy systems and PNG gas usage across manufacturing operations." },
-            { title: "Energy Efficiency", desc: "Implementation of efficient electric systems across plant infrastructure." },
-            { title: "Community & Education CSR", desc: "Partnerships with local schools for children's education and local food distribution initiatives." },
+            { id: "clean-energy-adoption", title: "Clean Energy Adoption", desc: "Deployment of solar energy systems and PNG gas usage across manufacturing operations." },
+            { id: "energy-efficiency", title: "Energy Efficiency", desc: "Implementation of efficient electric systems across plant infrastructure." },
+            { id: "community-education-csr", title: "Community & Education CSR", desc: "Partnerships with local schools for children's education and local food distribution initiatives." },
           ].map((item) => (
-            <div key={item.title} className="bg-white p-5 rounded border border-slate-200">
+            <div key={item.id} className="bg-white p-5 rounded border border-slate-200">
               <h3 className="font-bold text-sm text-[#1A1D20]">{item.title}</h3>
               <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{item.desc}</p>
             </div>

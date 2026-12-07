@@ -80,7 +80,7 @@ export default function InvestorsPage() {
         </h2>
         <div className="divide-y divide-slate-200 bg-white rounded border border-slate-200">
           {MEDIA_INTERVIEWS.map((item) => (
-            <div key={item.title} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div key={item.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <span className="text-xs font-mono text-[#9A3412] font-semibold">{item.date}</span>
                 <p className="text-sm font-medium text-[#1A1D20] mt-0.5">{item.title}</p>
