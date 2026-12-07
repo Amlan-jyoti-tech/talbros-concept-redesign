@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --charcoal-950: #0f1115;
+    --charcoal-900: #161920;
+    --charcoal-800: #1f242d;
+    --talbros-orange: #f26522;
+    --talbros-orange-hover: #ff7331;
+    --talbros-orange-text: #9a3412;
+    --font-body: var(--font-inter), Arial, sans-serif;
+    --font-heading: var(--font-space-grotesk), Arial, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--talbros-orange);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.bg-cad-grid {
+  background-color: #0f1115;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 75% 30%, rgba(242, 101, 34, 0.14), transparent 55%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+}
+
+.bg-cad-light {
+  background-color: #f8f9fb;
+  background-image:
+    linear-gradient(to right, rgba(15, 17, 21, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 17, 21, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: 0.5rem;
+  left: 0.5rem;
+  transform: translateY(-200%);
+  border-radius: 0.25rem;
+  background: white;
+  padding: 0.75rem 1rem;
+  color: #0f1115;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

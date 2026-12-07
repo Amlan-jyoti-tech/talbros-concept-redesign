@@ -1,22 +1,22 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, Wrench, Shield, ArrowRight } from "lucide-react";
 import { DIVISIONS } from "@/data/talbrosData";
+import { createPageMetadata } from "@/app/metadata";
 
-export const metadata: Metadata = {
-  title: "Divisions & Joint Ventures",
-  description:
-    "Engineering capabilities, machinery, quality labs, and certifications across Talbros Sealing, Forging, Marelli Talbros JV, and Talbros Marugo JV.",
-};
+export const metadata = createPageMetadata(
+  "Divisions & Joint Ventures",
+  "Review Talbros Sealing, Forging, Marelli Talbros Chassis Systems, and Talbros Marugo Rubber capabilities, product ranges, markets, and certifications.",
+  "/divisions",
+);
 
 export default function DivisionsPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
       <div className="border-b border-slate-200 pb-8">
-        <span className="text-xs font-mono uppercase tracking-wider text-[#F26522] font-semibold">
+        <span className="text-xs font-mono uppercase tracking-wider text-[#9A3412] font-semibold">
           Manufacturing & R&D Infrastructure
         </span>
-        <h1 className="font-[family-name:var(--font-space)] text-3xl sm:text-4xl font-bold text-[#1A1D20] mt-1">
+        <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl font-bold text-[#1A1D20] mt-1">
           Divisions & Joint Ventures
         </h1>
         <p className="text-slate-600 text-sm sm:text-base max-w-3xl mt-3">
@@ -38,13 +38,16 @@ export default function DivisionsPage() {
                   <span>·</span>
                   <span>Est. {div.established}</span>
                 </div>
-                <h2 className="font-[family-name:var(--font-space)] text-2xl font-bold mt-1">
+                {"establishedNote" in div && (
+                  <p className="mt-1 text-xs text-slate-300">{div.establishedNote}</p>
+                )}
+                <h2 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold mt-1">
                   {div.name}
                 </h2>
               </div>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 rounded bg-[#F26522] px-4 py-2 text-xs font-semibold text-white hover:bg-[#d95315] self-start md:self-auto"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded bg-[#F26522] px-4 py-2 text-xs font-semibold text-[#0F1115] hover:bg-[#ff7331] self-start md:self-auto"
               >
                 Enquire with Division
                 <ArrowRight className="w-3.5 h-3.5" />

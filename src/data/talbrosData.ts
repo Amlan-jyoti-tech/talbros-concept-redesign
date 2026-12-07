@@ -30,26 +30,26 @@ export const SEGMENTS: { id: SegmentId; label: string; note?: string }[] = [
 export const STATS = [
   {
     value: "1956",
-    label: "Year Founded",
-    subtext: "70 years in automotive manufacturing",
+    label: "Gasket Manufacturing Established",
+    subtext: "",
     verified: true,
   },
   {
-    value: "2,000+",
+    value: "[Figure under verification]",
     label: "Employees",
-    subtext: "Across group operations",
-    verified: true,
-  },
-  {
-    value: "9",
-    label: "Manufacturing Plants",
-    subtext: "[Figure under verification — 5 addresses listed]",
+    subtext: "Current site states 2,000 Employees.",
     verified: false,
   },
   {
-    value: "120",
+    value: "[Figure under verification]",
+    label: "Manufacturing Plants",
+    subtext: "Current site states 9 Manufacturing Plants.",
+    verified: false,
+  },
+  {
+    value: "[Figure under verification]",
     label: "Partners Worldwide",
-    subtext: "[Figure under verification]",
+    subtext: "Current site states 120 Partners Worldwide.",
     verified: false,
   },
 ];
@@ -62,7 +62,7 @@ export const DIVISIONS = [
     type: "Core Division",
     established: "1956",
     summary:
-      "Flagship division manufacturing zero-defect gaskets, NVH heat shields, and precision plastic components for global OEMs and Tier-1 suppliers.",
+      "Flagship division manufacturing gaskets, NVH heat shields, and precision plastic components for global OEMs and Tier-1 suppliers.",
     capabilities: [
       "In-house tool design, geometry generation & assembly simulation",
       "Hydraulic & pneumatic presses, rubber/plastic compression & injection moulding",
@@ -83,7 +83,8 @@ export const DIVISIONS = [
     name: "Talbros Forging Division",
     shortName: "Forgings",
     type: "Core Division",
-    established: "2006 (Timeline states 2005 — under verification)",
+    established: "[Figure under verification]",
+    establishedNote: "Current site states 2005; Forging Division page states 2006.",
     summary:
       "Autonomous profit centre delivering full-cycle forged and machined components from process/tool design to SOP, converting sheet-metal and castings into single forgings.",
     capabilities: [
@@ -107,7 +108,8 @@ export const DIVISIONS = [
     name: "Marelli Talbros Chassis Systems Pvt. Ltd. (MTCS)",
     shortName: "Marelli Talbros JV",
     type: "50:50 Joint Venture (Italy)",
-    established: "2012 (Timeline states 2011 — under verification)",
+    established: "[Figure under verification]",
+    establishedNote: "Current site states 2011; MTCS JV page states 2012.",
     summary:
       "50:50 JV with Marelli Suspension Systems Italy SpA. Tier-1 supplier offering in-house product design, CAE, and bench-test validation supported by Marelli Ride Dynamics.",
     capabilities: [
@@ -116,7 +118,8 @@ export const DIVISIONS = [
       "Special-purpose machining & assembly lines",
     ],
     products: [
-      "EV cradles & EV battery structural components",
+      "EV cradles",
+      "EV battery structural components",
       "Lower & upper control arm assemblies",
       "Rear suspension links & spring links",
       "Subframes & twist beam axles",
@@ -161,7 +164,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "Multi-Layer Steel (MLS) Cylinder Head Gaskets",
     division: "Talbros Sealing Division",
     divisionSlug: "sealing",
-    segments: ["passenger", "commercial", "agri-offroad", "two-three-wheeler", "industrial"],
+    segments: ["commercial", "passenger", "agri-offroad", "two-three-wheeler", "industrial"],
     mappingVerified: true,
     specs: "Sanwa post-coating technology | In-house laser welding",
   },
@@ -170,7 +173,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "NVH Heat Shields",
     division: "Talbros Sealing Division",
     divisionSlug: "sealing",
-    segments: ["passenger", "commercial", "agri-offroad", "industrial"],
+    segments: ["commercial", "passenger", "agri-offroad", "two-three-wheeler", "industrial"],
     mappingVerified: true,
     specs: "Technical Agreement with Sanwa Packing Industry Co. Ltd. (Japan)",
   },
@@ -179,16 +182,16 @@ export const PRODUCTS: ProductItem[] = [
     name: "Rubber Edge, Over-Moulded & Secondary Gaskets",
     division: "Talbros Sealing Division",
     divisionSlug: "sealing",
-    segments: ["passenger", "commercial", "two-three-wheeler", "agri-offroad", "industrial"],
+    segments: ["commercial", "passenger", "agri-offroad", "two-three-wheeler", "industrial"],
     mappingVerified: true,
-    specs: "Compression & injection moulded | Zero-defect OE standard",
+    specs: "Compression & injection moulded",
   },
   {
     id: "ev-cradles",
-    name: "EV Cradles & Battery Structural Components",
+    name: "EV Cradles & EV Battery Structural Components",
     division: "Marelli Talbros Chassis Systems (MTCS)",
     divisionSlug: "marelli-jv",
-    segments: ["ev", "passenger"],
+    segments: ["ev"],
     mappingVerified: true,
     specs: "High-tensile steel & aluminium | Robotic MIG welded | CAE validated",
   },
@@ -197,9 +200,9 @@ export const PRODUCTS: ProductItem[] = [
     name: "Control Arm Assemblies, Subframes & Twist Beam Axles",
     division: "Marelli Talbros Chassis Systems (MTCS)",
     divisionSlug: "marelli-jv",
-    segments: ["passenger", "ev"],
-    mappingVerified: true,
-    specs: "Bench-test validated via Marelli Ride Dynamics",
+    segments: [],
+    mappingVerified: false,
+    specs: "[Segment mapping: to be confirmed]",
   },
   {
     id: "forged-driveline",
@@ -215,7 +218,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "Towing Hooks, Axle Support Braces & Hydraulic Cylinder Ends",
     division: "Talbros Forging Division",
     divisionSlug: "forging",
-    segments: ["commercial", "agri-offroad"],
+    segments: ["commercial", "passenger", "ev", "agri-offroad"],
     mappingVerified: true,
     specs: "Single-piece forging conversion from sheet-metal/castings",
   },
@@ -224,7 +227,7 @@ export const PRODUCTS: ProductItem[] = [
     name: "Suspension Bushes, Engine Mounts & Moulded Hoses",
     division: "Talbros Marugo Rubber (TMR)",
     divisionSlug: "marugo-jv",
-    segments: ["passenger", "commercial"],
+    segments: [],
     mappingVerified: false,
     specs: "QR-code adhesive traceability | [Segment mapping: to be confirmed]",
   },
@@ -238,10 +241,10 @@ export const TIMELINE = [
     conflictNote: null,
   },
   {
-    year: "2005 / 2006",
+    year: "[Figure under verification]",
     title: "Talbros Forging Operations Commenced",
-    detail: "Dedicated forging and precision machining division launched to serve domestic and export OEMs.",
-    conflictNote: "Source discrepancy: Company timeline lists 2005; Forging Division page states 2006.",
+    detail: "The company timeline and Forging Division page list different commencement years.",
+    conflictNote: "Current site states 2005; Forging Division states 2006.",
   },
   {
     year: "2008",
@@ -250,10 +253,10 @@ export const TIMELINE = [
     conflictNote: null,
   },
   {
-    year: "2011 / 2012",
+    year: "[Figure under verification]",
     title: "Marelli Talbros Chassis Systems JV (Italy)",
     detail: "50:50 Joint Venture with Marelli Suspension Systems Italy SpA for chassis, suspension, and BIW components.",
-    conflictNote: "Source discrepancy: Company timeline lists 2011; MTCS JV page states 2012.",
+    conflictNote: "Current site states 2011; MTCS JV page states 2012.",
   },
   {
     year: "2012",
@@ -264,10 +267,10 @@ export const TIMELINE = [
 ];
 
 export const LEADERSHIP = [
-  { name: "Naresh Talwar", role: "Director (Chairman 2000 – March 2026)", tenure: "55+ years in industry" },
-  { name: "Umesh Talwar", role: "Chairman (Effective 1 April 2026; earlier VC & MD)", tenure: "48+ years in industry" },
-  { name: "Varun Talwar", role: "Vice-Chairman & Managing Director", tenure: "Joined 2006" },
-  { name: "Anuj Talwar", role: "Managing Director", tenure: "Joined 2008" },
+  { name: "Naresh Talwar", role: "Director; Chairman 2000 to March 2026 [role transition: verify]", tenure: "55+ years in industry" },
+  { name: "Umesh Talwar", role: "Chairman effective 1 April 2026; earlier VC & MD [role transition: verify]", tenure: "48+ years" },
+  { name: "Varun Talwar", role: "Vice-Chairman and MD [role transition: verify]", tenure: "Joined 2006" },
+  { name: "Anuj Talwar", role: "Managing Director [role transition: verify]", tenure: "Joined 2008" },
   { name: "Vidur Talwar", role: "Director", tenure: "With Talbros since 2015" },
   { name: "Navin Juneja", role: "Director & Group CFO", tenure: "36+ years experience" },
   { name: "Ashish Gupta", role: "CEO, Talbros Automotive Components Ltd.", tenure: "Executive Leadership" },
@@ -279,16 +282,66 @@ export const LEADERSHIP = [
 ];
 
 export const SEBI_CATEGORIES = [
+  "AGM",
   "Annual Report",
-  "Quarterly Results",
-  "Investor Presentations",
-  "Earnings Call Audio/Video & Transcripts",
-  "Shareholding Pattern",
-  "Corporate Governance Reports",
+  "Annual Return",
+  "Audio/Video Recording of Earnings Call",
+  "Board Meeting Intimation",
+  "Brief Description of Directors and their Directorships",
+  "Business Overview",
+  "Codes and Policies",
+  "Composition of Committees of the Board",
+  "Contact Details of KMP",
   "Corporate Announcements (Reg. 30)",
-  "Board Meeting Intimations",
-  "Related Party Transactions",
+  "Corporate Governance",
+  "CSR",
   "Credit Ratings",
-  "AGM & Postal Ballot Notices",
-  "Policies, Codes & KMP Contact Details",
+  "Familiarization Programmes for Independent Directors",
+  "Earnings Call",
+  "Email Address for Grievance Redressal",
+  "Financial Information",
+  "IEPF",
+  "Investor Presentations",
+  "Investor Relations",
+  "MOA and AOA",
+  "Newspaper Publication",
+  "ODR",
+  "Postal Ballot",
+  "Press Release",
+  "Quarterly Results",
+  "Related Party Transactions",
+  "Secretarial Compliance Report",
+  "Shareholding Pattern",
+  "Terms and Conditions for Appointment of Independent Directors",
+  "Trading Window Closure",
+  "Transcript of Earnings Call",
+];
+
+export const MEDIA_INTERVIEWS = [
+  {
+    date: "12 Feb 2026",
+    title:
+      "Talbros Automotive Components Reported A Steady Quarter With Strong Domestic Demand | Navin Juneja",
+  },
+  {
+    date: "17 Nov 2025",
+    title:
+      "Talbros Automotive Q2: Decline In Revenue, GST Boost, Export Recovery & EV Gameplan!",
+  },
+  {
+    date: "11 Jun 2025",
+    title:
+      "Talbros Automotive Stock Analysis: Is the Margin Uptick Sustainable? | Know Your Company",
+  },
+  {
+    date: "23 May 2024",
+    title: "Q4 Results Interview — Navin Juneja",
+  },
+  {
+    date: "18 Apr 2024",
+    title: "Eye On Debt Reduction Targets, Talbros Expecting Big Growth Globally",
+  },
+  { date: "7 Jul 2023", title: "Robust Order Pipeline" },
+  { date: "8 Dec 2022", title: "Anuj Talwar with Zee Business" },
+  { date: "20 Feb 2015", title: "Midcap Radar CFO interview" },
 ];
