@@ -121,9 +121,7 @@ export default function HomePage() {
                   >
                     <div className="text-xs font-bold truncate">{div.shortName}</div>
                     <div className={`text-[10px] font-mono mt-0.5 ${isSelected ? "text-white/90" : "text-slate-300"}`}>
-                      {div.established === "[Figure under verification]"
-                        ? "[Figure under verification]"
-                        : div.established}
+                      {div.established}
                     </div>
                   </button>
                 );
