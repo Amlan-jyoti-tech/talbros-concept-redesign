@@ -57,14 +57,8 @@ export default function Navbar() {
       <div className="bg-[#1c1f23]/95 backdrop-blur-md border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" prefetch={false} className="flex items-center gap-3 group">
-            <span className="rounded-full bg-slate-50 px-2 py-1.5">
-              <Image
-                src="/logo.png"
-                width={144}
-                height={50}
-                alt="Talbros"
-                className="block h-[50px] w-[144px]"
-              />
+            <span className="rounded-full border-2 border-[#F26522] p-1">
+              <Image src="/logo.png" width={144} height={50} alt="Talbros" />
             </span>
           </Link>
 

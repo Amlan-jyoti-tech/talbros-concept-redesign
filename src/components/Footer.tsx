@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-slate-50 px-2 py-1.5">
+            <span className="rounded-full border-2 border-[#F26522] p-1">
               <Image
                 src="/logo.png"
                 width={144}
