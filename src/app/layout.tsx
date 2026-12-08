@@ -15,7 +15,10 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.talbros.com"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      "https://talbros-redesign-2026.vercel.app",
+  ),
   title: {
     default: "Home | Talbros (Concept)",
     template: "%s | Talbros (Concept)",
