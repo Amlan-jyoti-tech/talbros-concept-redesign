@@ -55,11 +55,7 @@ export default function ProductExplorer({
               prefetch={false}
               scroll={false}
               aria-current={selectedSegment === segment.id ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center px-3.5 py-1.5 rounded text-xs font-semibold transition-colors ${
-                selectedSegment === segment.id
-                  ? "bg-[#1A1D20] text-white"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
+              className="logo-pill min-h-11 px-3.5 py-1.5 text-xs font-semibold"
             >
               {segment.label}
             </Link>
@@ -144,7 +140,7 @@ export default function ProductExplorer({
               </Link>
               <Link
                 href={`/contact?product=${encodeURIComponent(product.name)}`}
-                className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[#9A3412] hover:underline"
+                className="logo-pill min-h-11 gap-1 px-3 text-xs font-semibold"
               >
                 Request RFQ for this Part
                 <ArrowUpRight className="w-3.5 h-3.5" />

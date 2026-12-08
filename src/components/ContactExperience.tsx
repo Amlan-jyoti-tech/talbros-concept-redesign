@@ -89,7 +89,7 @@ export default function ContactExperience({
                   document.getElementById("supplier-tab")?.focus();
                 }
               }}
-              className="min-h-11 rounded-md px-4 py-2 text-xs font-semibold text-slate-800 aria-selected:bg-[#1A1D20] aria-selected:text-white focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2"
+              className="min-h-11 rounded-md px-4 py-2 text-xs font-semibold text-slate-800 aria-selected:bg-[#1A1D20] aria-selected:text-white logo-pill-focus"
             >
               OEM / Tier-1 RFQ
             </button>
@@ -108,7 +108,7 @@ export default function ContactExperience({
                   document.getElementById("rfq-tab")?.focus();
                 }
               }}
-              className="min-h-11 rounded-md px-4 py-2 text-xs font-semibold text-slate-800 aria-selected:bg-[#1A1D20] aria-selected:text-white focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2"
+              className="min-h-11 rounded-md px-4 py-2 text-xs font-semibold text-slate-800 aria-selected:bg-[#1A1D20] aria-selected:text-white logo-pill-focus"
             >
               Supplier Enquiry
             </button>
@@ -119,7 +119,7 @@ export default function ContactExperience({
             role="tabpanel"
             aria-labelledby={selectedTab === "rfq" ? "rfq-tab" : "supplier-tab"}
             tabIndex={0}
-            className="focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2"
+            className="logo-pill-focus"
           >
             {submitted ? (
               <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-8 text-center space-y-3">
@@ -151,27 +151,27 @@ export default function ContactExperience({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 mb-1">Name *</label>
-                    <input id="contact-name" name="name" required type="text" aria-invalid={Boolean(errors.name)} aria-describedby="name-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2" />
+                    <input id="contact-name" name="name" required type="text" aria-invalid={Boolean(errors.name)} aria-describedby="name-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm logo-pill-focus" />
                     {errorMessage("name")}
                   </div>
                   <div>
                     <label htmlFor="company" className="block text-xs font-semibold text-slate-700 mb-1">Company *</label>
-                    <input id="company" name="company" required type="text" aria-invalid={Boolean(errors.company)} aria-describedby="company-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2" />
+                    <input id="company" name="company" required type="text" aria-invalid={Boolean(errors.company)} aria-describedby="company-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm logo-pill-focus" />
                     {errorMessage("company")}
                   </div>
                   <div>
                     <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 mb-1">Email *</label>
-                    <input id="contact-email" name="email" required type="email" aria-invalid={Boolean(errors.email)} aria-describedby="email-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2" />
+                    <input id="contact-email" name="email" required type="email" aria-invalid={Boolean(errors.email)} aria-describedby="email-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm logo-pill-focus" />
                     {errorMessage("email")}
                   </div>
                   <div>
                     <label htmlFor="contact-phone" className="block text-xs font-semibold text-slate-700 mb-1">Phone *</label>
-                    <input id="contact-phone" name="phone" required type="tel" aria-invalid={Boolean(errors.phone)} aria-describedby="phone-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2" />
+                    <input id="contact-phone" name="phone" required type="tel" aria-invalid={Boolean(errors.phone)} aria-describedby="phone-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm logo-pill-focus" />
                     {errorMessage("phone")}
                   </div>
                   <div>
                     <label htmlFor="segment" className="block text-xs font-semibold text-slate-700 mb-1">Segment *</label>
-                    <select id="segment" name="segment" required defaultValue="" aria-invalid={Boolean(errors.segment)} aria-describedby="segment-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm bg-white focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2">
+                    <select id="segment" name="segment" required defaultValue="" aria-invalid={Boolean(errors.segment)} aria-describedby="segment-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm bg-white logo-pill-focus">
                       <option value="" disabled>Select a segment</option>
                       {SEGMENTS.filter((segment) => segment.id !== "all").map((segment) => (
                         <option key={segment.id} value={segment.id}>{segment.label}</option>
@@ -181,17 +181,17 @@ export default function ContactExperience({
                   </div>
                   <div>
                     <label htmlFor="product-family" className="block text-xs font-semibold text-slate-700 mb-1">Product Family *</label>
-                    <input id="product-family" name="productFamily" required type="text" defaultValue={product} aria-invalid={Boolean(errors.productFamily)} aria-describedby="productFamily-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2" />
+                    <input id="product-family" name="productFamily" required type="text" defaultValue={product} aria-invalid={Boolean(errors.productFamily)} aria-describedby="productFamily-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm logo-pill-focus" />
                     {errorMessage("productFamily")}
                   </div>
                   <div>
                     <label htmlFor="quantity" className="block text-xs font-semibold text-slate-700 mb-1">Quantity (optional)</label>
-                    <input id="quantity" name="quantity" type="number" min="0" aria-invalid={Boolean(errors.quantity)} aria-describedby="quantity-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2" />
+                    <input id="quantity" name="quantity" type="number" min="0" aria-invalid={Boolean(errors.quantity)} aria-describedby="quantity-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm logo-pill-focus" />
                     {errorMessage("quantity")}
                   </div>
                   <div>
                     <label htmlFor="application" className="block text-xs font-semibold text-slate-700 mb-1">Application *</label>
-                    <input id="application" name="application" required type="text" aria-invalid={Boolean(errors.application)} aria-describedby="application-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2" />
+                    <input id="application" name="application" required type="text" aria-invalid={Boolean(errors.application)} aria-describedby="application-error" className="min-h-11 w-full rounded border border-slate-300 px-3.5 py-2 text-sm logo-pill-focus" />
                     {errorMessage("application")}
                   </div>
                 </div>
@@ -203,11 +203,11 @@ export default function ContactExperience({
 
                 <div>
                   <label htmlFor="message" className="block text-xs font-semibold text-slate-700 mb-1">Message *</label>
-                  <textarea id="message" name="message" required rows={4} aria-invalid={Boolean(errors.message)} aria-describedby="message-error" className="w-full rounded border border-slate-300 px-3.5 py-2 text-sm focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2" />
+                  <textarea id="message" name="message" required rows={4} aria-invalid={Boolean(errors.message)} aria-describedby="message-error" className="w-full rounded border border-slate-300 px-3.5 py-2 text-sm logo-pill-focus" />
                   {errorMessage("message")}
                 </div>
 
-                <button type="submit" className="min-h-11 rounded bg-[#F26522] px-6 py-2.5 text-sm font-semibold text-[#0F1115] hover:bg-[#ff7331] transition-colors">
+                <button type="submit" className="logo-pill min-h-11 px-6 py-2.5 text-sm font-semibold">
                   {selectedTab === "rfq" ? "Submit OEM RFQ" : "Submit Supplier Enquiry"}
                 </button>
                 <p className="text-xs text-slate-600">Concept demo only. Information entered here is not sent.</p>

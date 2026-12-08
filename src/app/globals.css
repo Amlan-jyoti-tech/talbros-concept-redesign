@@ -5,7 +5,7 @@
     --charcoal-950: #0f1115;
     --charcoal-900: #161920;
     --charcoal-800: #1f242d;
-    --talbros-orange: #f26522;
+    --talbros-orange: #f47216;
     --talbros-orange-hover: #ff7331;
     --talbros-orange-text: #9a3412;
     --font-body: var(--font-inter), Arial, sans-serif;
@@ -68,6 +68,47 @@
   transform: translateY(0);
 }
 
+@layer components {
+  .logo-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #F47216;
+    border-radius: 9999px;
+    background: transparent;
+    color: #9A3412;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .logo-pill-on-dark {
+    color: white;
+  }
+
+  .logo-pill:hover,
+  .logo-pill:focus-visible,
+  .logo-pill[aria-current="page"] {
+    background: #F47216;
+    color: #1c1f23;
+  }
+
+  .logo-pill-focus:focus-visible {
+    border-color: #F47216;
+    outline: 1.5px solid #F47216;
+    outline-offset: 2px;
+  }
+
+}
+
+.scroll-progress {
+  display: none;
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .scroll-progress {
+    display: block;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -77,4 +118,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
 }
