@@ -1,9 +1,51 @@
 "use client";
 
-import { Float } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Float, PerspectiveCamera } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+
+const CAMERA_FOV = 40;
+const CAMERA_FRAME_RATIO = 0.88;
+const GASKET_BOUNDING_RADIUS =
+  Math.hypot(2.25 + 0.035, 0.12 + 0.035) + 0.06;
+
+function FitCamera() {
+  const cameraRef = useRef<THREE.PerspectiveCamera>(null);
+  const { width, height } = useThree((state) => state.size);
+
+  useLayoutEffect(() => {
+    const camera = cameraRef.current;
+    if (!camera || !width || !height) return;
+
+    camera.aspect = width / height;
+    camera.fov = CAMERA_FOV;
+    const verticalHalfAngle = THREE.MathUtils.degToRad(CAMERA_FOV / 2);
+    const horizontalHalfAngle = Math.atan(
+      Math.tan(verticalHalfAngle) * (width / height),
+    );
+    const limitingHalfAngle = Math.min(
+      verticalHalfAngle,
+      horizontalHalfAngle,
+    );
+    const distance =
+      GASKET_BOUNDING_RADIUS /
+      (Math.sin(limitingHalfAngle) * CAMERA_FRAME_RATIO);
+
+    camera.position.set(0, 0, distance);
+    camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
+  }, [height, width]);
+
+  return (
+    <PerspectiveCamera
+      ref={cameraRef}
+      makeDefault
+      position={[0, 0, 8]}
+      fov={CAMERA_FOV}
+    />
+  );
+}
 
 function GasketModel() {
   const group = useRef<THREE.Group>(null);
@@ -109,8 +151,8 @@ export default function GasketCanvas() {
         dpr={[1, 1.5]}
         frameloop={inView && tabVisible ? "always" : "never"}
         gl={{ alpha: true, antialias: true }}
-        camera={{ position: [0, 0, 6], fov: 40 }}
       >
+        <FitCamera />
         <ambientLight intensity={0.75} />
         <directionalLight position={[3, 4, 5]} intensity={2.2} />
         <directionalLight
