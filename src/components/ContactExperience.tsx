@@ -1,25 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { CheckCircle2, ExternalLink, MapPin, Phone } from "lucide-react";
 import { SEGMENTS } from "@/data/talbrosData";
 import { validateForm } from "@/components/validateForm";
 
 type ContactTab = "rfq" | "supplier";
+type ContactExperienceProps = {
+  searchParams: string;
+};
 
-export default function ContactExperience() {
-  const searchParams = useSearchParams();
+export default function ContactExperience({
+  searchParams,
+}: ContactExperienceProps) {
   const router = useRouter();
-  const pathname = usePathname();
   const selectedTab: ContactTab =
-    searchParams.get("tab") === "supplier" ? "supplier" : "rfq";
+    new URLSearchParams(searchParams).get("tab") === "supplier"
+      ? "supplier"
+      : "rfq";
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const product = searchParams.get("product") ?? "";
+  const product = new URLSearchParams(searchParams).get("product") ?? "";
 
   function selectTab(tab: ContactTab) {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams);
     if (tab === "rfq") {
       params.delete("tab");
     } else {
@@ -27,7 +32,7 @@ export default function ContactExperience() {
     }
 
     const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, {
+    router.replace(query ? `/contact?${query}` : "/contact", {
       scroll: false,
     });
     setSubmitted(false);

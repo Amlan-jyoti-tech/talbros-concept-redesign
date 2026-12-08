@@ -1,6 +1,9 @@
-import { Suspense } from "react";
 import { createPageMetadata } from "@/app/metadata";
 import ProductExplorer from "@/components/ProductExplorer";
+
+type ProductsPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 export const metadata = createPageMetadata(
   "Products & Technologies",
@@ -8,7 +11,11 @@ export const metadata = createPageMetadata(
   "/products",
 );
 
-export default function ProductsPage() {
+export default async function ProductsPage({
+  searchParams,
+}: ProductsPageProps) {
+  const queryParams = await searchParams;
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="border-b border-slate-200 pb-8">
@@ -24,15 +31,7 @@ export default function ProductsPage() {
           confirmation.
         </p>
       </div>
-      <Suspense
-        fallback={
-          <p className="py-6 text-sm text-slate-600">
-            Loading product matrix...
-          </p>
-        }
-      >
-        <ProductExplorer />
-      </Suspense>
+      <ProductExplorer searchParams={queryParams} />
     </div>
   );
 }

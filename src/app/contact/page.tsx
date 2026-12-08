@@ -1,6 +1,9 @@
-import { Suspense } from "react";
 import { createPageMetadata } from "@/app/metadata";
 import ContactExperience from "@/components/ContactExperience";
+
+type ContactPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 export const metadata = createPageMetadata(
   "Contact & RFQ",
@@ -8,7 +11,20 @@ export const metadata = createPageMetadata(
   "/contact",
 );
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: ContactPageProps) {
+  const queryParams = await searchParams;
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(queryParams)) {
+    if (value === undefined) continue;
+    if (Array.isArray(value)) {
+      value.forEach((item) => params.append(key, item));
+    } else {
+      params.set(key, value);
+    }
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
       <div className="border-b border-slate-200 pb-8">
@@ -22,11 +38,7 @@ export default function ContactPage() {
           Use this concept-demo form to outline a business or supplier enquiry.
         </p>
       </div>
-      <Suspense
-        fallback={<p className="text-sm text-slate-600">Loading contact form...</p>}
-      >
-        <ContactExperience />
-      </Suspense>
+      <ContactExperience searchParams={params.toString()} />
     </div>
   );
 }

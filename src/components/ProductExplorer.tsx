@@ -1,17 +1,19 @@
-"use client";
-
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Filter, CheckCircle2, AlertTriangle, ArrowUpRight } from "lucide-react";
 import { PRODUCTS, SEGMENTS, SegmentId } from "@/data/talbrosData";
 
-export default function ProductExplorer() {
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
+type ProductExplorerProps = {
+  searchParams: Record<string, string | string[] | undefined>;
+};
+
+export default function ProductExplorer({
+  searchParams,
+}: ProductExplorerProps) {
+  const segmentParam = searchParams.segment;
   const selectedSegment =
-    SEGMENTS.find((segment) => segment.id === searchParams.get("segment"))?.id ??
-    "all";
+    typeof segmentParam === "string"
+      ? SEGMENTS.find((segment) => segment.id === segmentParam)?.id ?? "all"
+      : "all";
 
   const filteredProducts =
     selectedSegment === "all"
@@ -22,18 +24,19 @@ export default function ProductExplorer() {
             !product.mappingVerified,
         );
 
-  function selectSegment(segment: SegmentId) {
-    const params = new URLSearchParams(searchParams.toString());
-    if (segment === "all") {
-      params.delete("segment");
-    } else {
-      params.set("segment", segment);
+  function segmentHref(segment: SegmentId) {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(searchParams)) {
+      if (key === "segment" || value === undefined) continue;
+      if (Array.isArray(value)) {
+        value.forEach((item) => params.append(key, item));
+      } else {
+        params.set(key, value);
+      }
     }
-
+    if (segment !== "all") params.set("segment", segment);
     const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, {
-      scroll: false,
-    });
+    return query ? `/products?${query}` : "/products";
   }
 
   return (
@@ -46,19 +49,20 @@ export default function ProductExplorer() {
         </span>
         <div role="group" aria-labelledby="segment-filter-label" className="flex flex-wrap gap-2">
           {SEGMENTS.map((segment) => (
-            <button
+            <Link
               key={segment.id}
-              type="button"
-              onClick={() => selectSegment(segment.id)}
-              aria-pressed={selectedSegment === segment.id}
-              className={`min-h-11 px-3.5 py-1.5 rounded text-xs font-semibold transition-colors ${
+              href={segmentHref(segment.id)}
+              prefetch={false}
+              scroll={false}
+              aria-current={selectedSegment === segment.id ? "page" : undefined}
+              className={`inline-flex min-h-11 items-center px-3.5 py-1.5 rounded text-xs font-semibold transition-colors ${
                 selectedSegment === segment.id
                   ? "bg-[#1A1D20] text-white"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
               {segment.label}
-            </button>
+            </Link>
           ))}
         </div>
       </div>

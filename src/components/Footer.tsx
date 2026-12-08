@@ -8,7 +8,13 @@ export default function Footer() {
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="rounded-full border-2 border-[#F26522] p-1">
-              <Image src="/logo.png" width={144} height={50} alt="Talbros" />
+              <Image
+                src="/logo.png"
+                width={144}
+                height={50}
+                alt="Talbros"
+                className="block h-[50px] w-[144px]"
+              />
             </span>
           </div>
           <p className="text-xs text-slate-400 leading-relaxed">

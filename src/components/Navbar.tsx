@@ -56,7 +56,7 @@ export default function Navbar() {
       {/* Main Navigation Bar */}
       <div className="bg-[#1c1f23]/95 backdrop-blur-md border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
+          <Link href="/" prefetch={false} className="flex items-center gap-3 group">
             <span className="rounded-full border-2 border-[#F26522] p-1">
               <Image src="/logo.png" width={144} height={50} alt="Talbros" />
             </span>
@@ -70,6 +70,7 @@ export default function Navbar() {
                 <Link
                   key={link.id}
                   href={link.href}
+                  prefetch={link.href === "/" ? false : undefined}
                   className={`min-h-11 text-sm font-medium transition-colors relative py-1 ${
                     active
                       ? "text-white font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#F26522]"
