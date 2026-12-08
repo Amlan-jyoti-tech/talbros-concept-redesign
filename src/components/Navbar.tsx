@@ -71,10 +71,11 @@ export default function Navbar() {
                   key={link.id}
                   href={link.href}
                   prefetch={link.href === "/" ? false : undefined}
-                  className={`min-h-11 text-sm font-medium transition-colors relative py-1 ${
+                  aria-current={active ? "page" : undefined}
+                  className={`min-h-11 text-sm font-medium transition-colors ${
                     active
-                      ? "text-white font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#F26522]"
-                      : "text-slate-300 hover:text-white"
+                      ? "logo-pill logo-pill-on-dark px-3 font-semibold"
+                      : "inline-flex items-center text-slate-300 hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -83,7 +84,7 @@ export default function Navbar() {
             })}
             <Link
               href="/contact"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded bg-[#F26522] px-4 py-2 text-sm font-semibold text-[#1c1f23] hover:bg-[#ff7331] shadow-[0_0_20px_rgba(242,101,34,0.3)] transition-all"
+              className="logo-pill logo-pill-on-dark min-h-11 gap-1.5 px-4 py-2 text-sm font-semibold"
             >
               Submit OEM RFQ
               <ArrowUpRight className="w-4 h-4" />
@@ -115,7 +116,12 @@ export default function Navbar() {
                 key={link.id}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block min-h-11 py-3 text-sm font-medium text-slate-200 hover:text-[#F26522]"
+                aria-current={pathname === link.href ? "page" : undefined}
+                className={`min-h-11 py-3 text-sm font-medium ${
+                  pathname === link.href
+                    ? "logo-pill logo-pill-on-dark px-3"
+                    : "block text-slate-200 hover:text-[#F26522]"
+                }`}
               >
                 {link.label}
               </Link>
@@ -123,7 +129,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-2 flex min-h-11 items-center justify-center gap-1.5 rounded bg-[#F26522] px-4 py-2.5 text-sm font-semibold text-[#1c1f23]"
+              className="logo-pill logo-pill-on-dark mt-2 min-h-11 gap-1.5 px-4 py-2.5 text-sm font-semibold"
             >
               Submit OEM RFQ
               <ArrowUpRight className="w-4 h-4" />

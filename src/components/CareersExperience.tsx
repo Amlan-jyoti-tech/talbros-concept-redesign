@@ -90,7 +90,7 @@ export default function CareersExperience() {
             <p id="career-message-error" className="mt-1 text-sm text-red-700" role="alert">{errors.message}</p>
           </div>
 
-          <button type="submit" className="min-h-11 rounded bg-[#F26522] px-6 py-2.5 text-sm font-semibold text-[#0F1115] hover:bg-[#ff7331] transition-colors">
+          <button type="submit" className="logo-pill min-h-11 px-6 py-2.5 text-sm font-semibold">
             Submit Application
           </button>
         </form>

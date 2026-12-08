@@ -74,7 +74,7 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/contact"
-                className="inline-flex min-h-11 items-center gap-2 rounded bg-[#F26522] px-5 py-3 text-sm font-semibold text-[#1c1f23] shadow-[0_0_25px_rgba(242,101,34,0.2)] transition-colors hover:bg-[#ff7331]"
+                className="logo-pill logo-pill-on-dark min-h-11 gap-2 px-5 py-3 text-sm font-semibold"
               >
                 Request a Quote
                 <ArrowRight className="w-4 h-4" />
@@ -104,7 +104,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative z-10 flex min-h-[19rem] items-center justify-center lg:col-span-6 lg:min-h-[30rem]">
+          <div className="relative z-10 flex min-h-[19rem] items-center justify-center lg:col-span-6 lg:h-[30rem] lg:w-[calc(100%+6rem)] lg:-ml-12">
             <GasketExperience />
           </div>
         </div>
@@ -333,7 +333,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded bg-[#F26522] px-5 py-2.5 text-xs font-semibold text-[#1c1f23] hover:bg-[#ff7331] self-start md:self-auto"
+              className="logo-pill logo-pill-on-dark min-h-11 gap-2 px-5 py-2.5 text-xs font-semibold self-start md:self-auto"
             >
               Start OEM Technical Discussion
               <ArrowRight className="w-3.5 h-3.5" />
@@ -392,7 +392,7 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="inline-flex min-h-11 items-center gap-2 rounded bg-[#F26522] px-5 py-3 text-sm font-semibold text-[#1c1f23] transition-colors hover:bg-[#ff7331]"
+                className="logo-pill logo-pill-on-dark min-h-11 gap-2 px-5 py-3 text-sm font-semibold"
               >
                 Request a Quote
                 <ArrowRight className="h-4 w-4" />
