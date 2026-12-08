@@ -10,6 +10,122 @@ const CAMERA_FRAME_RATIO = 0.88;
 const GASKET_BOUNDING_RADIUS =
   Math.hypot(2.25 + 0.035, 0.12 + 0.035) + 0.06;
 
+function createTelemetryGeometry() {
+  const vertices: number[] = [];
+  const addSegment = (x1: number, y1: number, x2: number, y2: number) => {
+    vertices.push(x1, y1, 0, x2, y2, 0);
+  };
+  const addRing = (radius: number, segmentCount: number) => {
+    for (let index = 0; index < segmentCount; index += 1) {
+      const startAngle = (index / segmentCount) * Math.PI * 2;
+      const endAngle = ((index + 1) / segmentCount) * Math.PI * 2;
+      addSegment(
+        Math.cos(startAngle) * radius,
+        Math.sin(startAngle) * radius,
+        Math.cos(endAngle) * radius,
+        Math.sin(endAngle) * radius,
+      );
+    }
+  };
+
+  addRing(2.42, 128);
+  addRing(2.58, 160);
+  for (let index = 0; index < 32; index += 1) {
+    const angle = (index / 32) * Math.PI * 2;
+    const innerRadius = index % 8 === 0 ? 2.37 : 2.43;
+    const outerRadius = index % 8 === 0 ? 2.55 : 2.49;
+    addSegment(
+      Math.cos(angle) * innerRadius,
+      Math.sin(angle) * innerRadius,
+      Math.cos(angle) * outerRadius,
+      Math.sin(angle) * outerRadius,
+    );
+  }
+  addSegment(-2.45, 0, 2.45, 0);
+  addSegment(0, -2.45, 0, 2.45);
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(vertices, 3),
+  );
+  return geometry;
+}
+
+function createAccentGeometry() {
+  const vertices: number[] = [];
+  for (const angle of [Math.PI / 4, (5 * Math.PI) / 4]) {
+    vertices.push(
+      Math.cos(angle) * 2.42,
+      Math.sin(angle) * 2.42,
+      0,
+      Math.cos(angle) * 2.55,
+      Math.sin(angle) * 2.55,
+      0,
+    );
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(vertices, 3),
+  );
+  return geometry;
+}
+
+function TelemetryBackdrop() {
+  const group = useRef<THREE.Group>(null);
+  const geometry = useMemo(() => createTelemetryGeometry(), []);
+  const accentGeometry = useMemo(() => createAccentGeometry(), []);
+  const material = useMemo(
+    () =>
+      new THREE.LineBasicMaterial({
+        color: "#8A8D8F",
+        transparent: true,
+        opacity: 0.16,
+        depthWrite: false,
+        toneMapped: false,
+      }),
+    [],
+  );
+  const accentMaterial = useMemo(
+    () =>
+      new THREE.LineBasicMaterial({
+        color: "#F47216",
+        transparent: true,
+        opacity: 0.24,
+        depthWrite: false,
+        toneMapped: false,
+      }),
+    [],
+  );
+
+  useEffect(
+    () => () => {
+      geometry.dispose();
+      accentGeometry.dispose();
+      material.dispose();
+      accentMaterial.dispose();
+    },
+    [accentGeometry, accentMaterial, geometry, material],
+  );
+
+  useFrame((_, delta) => {
+    if (group.current) group.current.rotation.z += delta * 0.002;
+  });
+
+  return (
+    <group ref={group} position={[0, 0, -0.45]}>
+      <lineSegments geometry={geometry} material={material} renderOrder={-1} />
+      <lineSegments
+        geometry={accentGeometry}
+        material={accentMaterial}
+        renderOrder={-1}
+      />
+    </group>
+  );
+}
+
 function FitCamera() {
   const cameraRef = useRef<THREE.PerspectiveCamera>(null);
   const { width, height } = useThree((state) => state.size);
@@ -156,10 +272,11 @@ export default function GasketCanvas() {
         <ambientLight intensity={0.75} />
         <directionalLight position={[3, 4, 5]} intensity={2.2} />
         <directionalLight
-          color="#F26522"
+          color="#F47216"
           intensity={0.8}
           position={[-4, -2, 3]}
         />
+        <TelemetryBackdrop />
         <GasketModel />
       </Canvas>
     </div>
