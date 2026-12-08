@@ -104,7 +104,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative z-10 flex min-h-[19rem] items-center justify-center lg:col-span-6 lg:min-h-[30rem]">
+          <div className="relative z-10 flex min-h-[19rem] items-center justify-center lg:col-span-6 lg:h-[30rem] lg:w-[calc(100%+6rem)] lg:-ml-12">
             <GasketExperience />
           </div>
         </div>

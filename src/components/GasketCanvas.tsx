@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 const CAMERA_FOV = 40;
-const CAMERA_FRAME_RATIO = 0.88;
+const CAMERA_FRAME_RATIO = 0.96;
 const GASKET_BOUNDING_RADIUS =
   Math.hypot(2.25 + 0.035, 0.12 + 0.035) + 0.06;
 
